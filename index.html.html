@@ -80,7 +80,6 @@
             font-weight: 800;
             color: var(--primary);
             letter-spacing: -0.5px;
-            position: relative;
         }
         
         .logo span { color: var(--dark-slate); }
@@ -282,22 +281,22 @@
 
         .work-img-holder {
             width: 100%;
-            height: 220px;
+            height: 250px;
             background: var(--bg-gradient);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--primary-dark);
-            font-weight: bold;
-            font-size: 15px;
             position: relative;
             border-bottom: 1px solid #f1f5f9;
-            transition: all 0.3s;
+            overflow: hidden;
         }
 
-        .portfolio-card:hover .work-img-holder {
-            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        .work-img-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-card:hover .work-img-holder img {
+            transform: scale(1.08);
         }
 
         .work-tag {
@@ -312,6 +311,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            z-index: 2;
         }
 
         .work-info { padding: 25px; }
@@ -483,12 +483,12 @@
         <div class="hero-text">
             <h1>Halo, Saya <br><span>Divya Fayza Nuravingsih</span></h1>
             <h2>Sistem Informasi & Creative Designer</h2>
-            <p>Saya adalah mahasiswa aktif semester 6 di Universitas Ibn Khaldun yang memiliki kombinasi ketertarikan kuat di bidang Data Analysis dan UI/UX Design. Tidak hanya fokus pada logika struktur data, saya juga memiliki antusiasme tinggi dalam mengeksplorasi kreativitas visual digital, mulai dari perancangan maket aplikasi hingga pembuatan aset publikasi visual kreatif.</p>
+            <p[cite: 1]>Saya adalah mahasiswa aktif semester 6 di Universitas Ibn Khaldun yang memiliki kombinasi ketertarikan kuat di bidang Data Analysis dan UI/UX Design. Tidak hanya fokus pada logika struktur data, saya juga memiliki antusiasme tinggi dalam mengeksplorasi kreativitas visual digital, mulai dari perancangan maket aplikasi hingga pembuatan aset publikasi visual kreatif.</p>
             <a href="#works" class="btn">Lihat Portofolio Karya</a>
         </div>
         <div class="hero-img">
-            <!-- Tempatkan berkas foto profil asli Anda di sini -->
-            <img src="foto-profil.jpg" alt="Divya Fayza Nuravingsih">
+            <!-- Berhasil dipetakan ke file asli kamu -->
+            <img src="foto-profil.jpeg" alt="Divya Fayza Nuravingsih">
         </div>
     </section>
 
@@ -552,24 +552,12 @@
         <h2 class="section-title">Portofolio <span>Karya Kreatif</span></h2>
         <div class="portfolio-grid">
             
-            <!-- Karya 1: Prototype -->
-            <div class="portfolio-card">
-                <div class="work-tag">UI/UX Design</div>
-                <div class="work-img-holder">
-                    <!-- Anda bisa mengganti teks ini dengan tag <img> jika sudah ada screenshot figma -->
-                    🖼️ [ Screenshot Prototype Figma ]
-                </div>
-                <div class="work-info">
-                    <h3>High-Fidelity Application Prototype</h3>
-                    <p>Perancangan desain aplikasi interaktif menggunakan Figma. Mengutamakan kemudahan navigasi pengguna (UX) dengan tampilan komponen UI modern, konsisten, dan responsif.</p>
-                </div>
-            </div>
-
-            <!-- Karya 2: Poster -->
+            <!-- Karya 1: Poster -->
             <div class="portfolio-card">
                 <div class="work-tag">Graphic Design</div>
                 <div class="work-img-holder">
-                    🖼️ [ Desain Poster Kreatif ]
+                    <!-- Berhasil dipetakan ke file poster1.jpeg kamu -->
+                    <img src="poster1.jpeg" alt="Desain Poster Kreatif">
                 </div>
                 <div class="work-info">
                     <h3>Infografis & Poster Kreatif</h3>
@@ -577,15 +565,29 @@
                 </div>
             </div>
 
-            <!-- Karya 3: Twibbon -->
+            <!-- Karya 2: Twibbon MPLS -->
             <div class="portfolio-card">
                 <div class="work-tag">Campaign Kit</div>
                 <div class="work-img-holder">
-                    🖼️ [ Desain Twibbon Event ]
+                    <!-- Berhasil dipetakan ke file I'M READY FOR MPLS 2024.png kamu -->
+                    <img src="I'M READY FOR MPLS 2024.png" alt="Twibbon MPLS 2024">
                 </div>
                 <div class="work-info">
-                    <h3>Aset Campaign & Twibbon</h3>
-                    <p>Perancangan bingkai foto digital (Twibbon) kustom untuk keperluan promosi kegiatan kampanye, organisasi, atau perayaan acara tertentu agar terlihat estetik.</p>
+                    <h3>Twibbon Ready For MPLS</h3>
+                    <p>Perancangan bingkai foto digital (Twibbon) kustom yang interaktif untuk kampanye menyambut kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS).</p>
+                </div>
+            </div>
+
+            <!-- Karya 3: Twibbon Paud -->
+            <div class="portfolio-card">
+                <div class="work-tag">Campaign Kit</div>
+                <div class="work-img-holder">
+                    <!-- Berhasil dipetakan ke file Siswa Siswi Paud Melati 3.png kamu -->
+                    <img src="Siswa Siswi Paud Melati 3.png" alt="Twibbon PAUD Melati 3">
+                </div>
+                <div class="work-info">
+                    <h3>Twibbon Siswa PAUD Melati 3</h3>
+                    <p>Karya desain media twibbon publikasi yang ceria dan ramah anak, dirancang khusus untuk apresiasi siswa-siswi PAUD Melati 3.</p>
                 </div>
             </div>
 
