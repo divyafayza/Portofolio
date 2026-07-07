@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Interaktif | Divya Fayza</title>
+    <style>
+        /* --- CORE CONFIGURATION & ANIMATIONS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0284c7;
+            --primary-light: #0ea5e9;
+            --primary-dark: #0369a1;
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            --dark-slate: #0f172a;
+            --text-main: #334155;
+            --card-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.08);
+            --transition-fast: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        li { list-style: none; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(2, 132, 199, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+        }
+
+        /* --- STICKY MODERN NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 1px 10px rgba(0,0,0,0.02);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+        
+        .logo span { color: var(--dark-slate); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--dark-slate);
+            font-size: 15px;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s var(--transition-fast);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- GLOBAL SECTION STYLES --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark-slate);
+            margin-bottom: 50px;
+        }
+
+        .section-title span { color: var(--primary); }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            margin: 12px auto 0;
+            border-radius: 10px;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 95vh;
+            gap: 40px;
+            padding-top: 140px;
+            animation: fadeInUp 0.8s var(--transition-fast);
+        }
+
+        .hero-text { flex: 1.2; }
+
+        .hero-text h1 {
+            font-size: 46px;
+            color: var(--dark-slate);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text h2 {
+            font-size: 22px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: inline-block;
+            background-color: #e0f2fe;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 35px;
+            text-align: justify;
+        }
+
+        .hero-img {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-img img {
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #ffffff;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.12);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+            transition: all 0.3s var(--transition-fast);
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.4);
+        }
+
+        /* --- EDUCATION & TRAINING --- */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .edu-card, .training-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .edu-card:hover, .training-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .edu-card h3, .training-card h3 {
+            color: var(--dark-slate);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .edu-card ul, .training-card ul { padding-left: 20px; }
+        .edu-card li, .training-card li {
+            list-style: square;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        /* --- INTERACTIVE WORKS GALLERY (KARYA) --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background-color: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s var(--transition-fast);
+            position: relative;
+            border: 1px solid #f1f5f9;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.15);
+        }
+
+        .work-img-holder {
+            width: 100%;
+            height: 220px;
+            background: var(--bg-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-dark);
+            font-weight: bold;
+            font-size: 15px;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s;
+        }
+
+        .portfolio-card:hover .work-img-holder {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        }
+
+        .work-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--dark-slate);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .work-info { padding: 25px; }
+        .work-info h3 {
+            color: var(--dark-slate);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+        .work-info p {
+            font-size: 14.5px;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* --- PRESTASI LOMBA CARD --- */
+        .achievement-box {
+            background: linear-gradient(135deg, var(--dark-slate) 0%, #1e293b 100%);
+            color: #fff;
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-box::before {
+            content: '🏆';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 120px;
+            opacity: 0.08;
+        }
+
+        .achieve-icon { font-size: 40px; }
+        .achieve-text h3 {
+            font-size: 20px;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+        .achieve-text p { color: #cbd5e1; font-size: 15px; }
+
+        /* --- INTERACTIVE SKILLS --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-box {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            text-align: left;
+            position: relative;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .skill-box:hover {
+            transform: scale(1.03);
+            border-color: rgba(2, 132, 199, 0.2);
+            box-shadow: 0 15px 30px rgba(2, 132, 199, 0.06);
+        }
+
+        .skill-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .skill-box h3 {
+            font-size: 17px;
+            color: var(--dark-slate);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .skill-box p { font-size: 13.5px; color: var(--text-main); }
+
+        /* --- CONTACT SECTIONS --- */
+        .contact-wrapper {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .contact-item {
+            background-color: #fff;
+            padding: 20px 15px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover { transform: translateY(-5px); }
+        .contact-item span {
+            color: var(--primary);
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .contact-item a, .contact-item p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-slate);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-slate);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            margin-top: 80px;
+        }
+
+        /* --- RESPONSIVE WORK --- */
+        @media (max-width: 768px) {
+            #hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .hero-text h1 { font-size: 34px; }
+            .hero-img img { width: 220px; height: 220px; }
+            .edu-grid { grid-template-columns: 1fr; }
+            .contact-info { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .achievement-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Divya<span>Fayza.</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#education">Pendidikan</a></li>
+                    <li><a href="#skills">Keahlian</a></li>
+                    <li><a href="#works">Karya Visual</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-text">
+            <h1>Halo, Saya <br><span>Divya Fayza Nuravingsih</span></h1>
+            <h2>Sistem Informasi & Creative Designer</h2>
+            <p>Saya adalah mahasiswa aktif semester 6 di Universitas Ibn Khaldun yang memiliki kombinasi ketertarikan kuat di bidang Data Analysis dan UI/UX Design. Tidak hanya fokus pada logika struktur data, saya juga memiliki antusiasme tinggi dalam mengeksplorasi kreativitas visual digital, mulai dari perancangan maket aplikasi hingga pembuatan aset publikasi visual kreatif.</p>
+            <a href="#works" class="btn">Lihat Portofolio Karya</a>
+        </div>
+        <div class="hero-img">
+            <!-- Tempatkan berkas foto profil asli Anda di sini -->
+            <img src="foto-profil.jpg" alt="Divya Fayza Nuravingsih">
+        </div>
+    </section>
+
+    <!-- EDUCATION & TRAINING SECTION -->
+    <section id="education">
+        <h2 class="section-title">Pendidikan & <span>Pelatihan</span></h2>
+        <div class="edu-grid">
+            <!-- Pendidikan -->
+            <div class="edu-card">
+                <h3[cite: 1]>Universitas Ibn Khaldun</h3>
+                <p style="color: var(--primary); font-weight: 600;"[cite: 1]>Sistem Informasi (S1)</p>
+                <div class="timeline-date"[cite: 1]>2023 - Sekarang</div>
+                <p style="font-weight: 700; margin-bottom: 8px; font-size: 14px; color: var(--dark-slate);">Mata Kuliah Utama:</p>
+                <ul>
+                    <li[cite: 1]>Manajemen Data dan DBMS</li>
+                    <li[cite: 1]>User Interface Design</li>
+                </ul>
+            </div>
+            <!-- Pelatihan -->
+            <div class="training-card">
+                <h3>Pelatihan Profesional</h3>
+                <div class="timeline-date"[cite: 1]>MySkill Development</div>
+                <p style="font-weight: 700; margin-bottom: 8px; font-size: 14px; color: var(--dark-slate);">Sertifikasi Kelas Pendek:</p>
+                <ul>
+                    <li[cite: 1]>Short Class MySkill - UX Writing Introduction (2025)</li>
+                    <li[cite: 1]>Short Class MySkill - Designing Using Canva (2023)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Kompetensi & <span>Keahlian</span></h2>
+        <div class="skills-grid">
+            <div class="skill-box">
+                <div class="skill-icon">🎨</div>
+                <h3[cite: 1]>UI/UX Design (Figma)</h3>
+                <p[cite: 1]>Merancang konsep wireframe, user flow sistem, dan pemodelan prototipe aplikasi yang interaktif, responsif, dan ramah pengguna.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-icon">✨</div>
+                <h3[cite: 1]>Creative Design (Canva)</h3>
+                <p>Membuat identitas komunikasi visual digital, seperti rancangan poster infografis kreatif, media twibbon, hingga pamflet publikasi.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-icon">📊</div>
+                <h3[cite: 1]>Data Management</h3>
+                <p[cite: 1]>Menginput, menstrukturkan, memvalidasi, serta melakukan tata kelola administrasi data secara rapi dan sistematis.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-icon">💼</div>
+                <h3[cite: 1]>Doc Formatting</h3>
+                <p[cite: 1]>Penyusunan berkas resmi dan standarisasi laporan ilmiah/akademik menggunakan Microsoft Word dengan rapi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE WORKS GALLERY -->
+    <section id="works">
+        <h2 class="section-title">Portofolio <span>Karya Kreatif</span></h2>
+        <div class="portfolio-grid">
+            
+            <!-- Karya 1: Prototype -->
+            <div class="portfolio-card">
+                <div class="work-tag">UI/UX Design</div>
+                <div class="work-img-holder">
+                    <!-- Anda bisa mengganti teks ini dengan tag <img> jika sudah ada screenshot figma -->
+                    🖼️ [ Screenshot Prototype Figma ]
+                </div>
+                <div class="work-info">
+                    <h3>High-Fidelity Application Prototype</h3>
+                    <p>Perancangan desain aplikasi interaktif menggunakan Figma. Mengutamakan kemudahan navigasi pengguna (UX) dengan tampilan komponen UI modern, konsisten, dan responsif.</p>
+                </div>
+            </div>
+
+            <!-- Karya 2: Poster -->
+            <div class="portfolio-card">
+                <div class="work-tag">Graphic Design</div>
+                <div class="work-img-holder">
+                    🖼️ [ Desain Poster Kreatif ]
+                </div>
+                <div class="work-info">
+                    <h3>Infografis & Poster Kreatif</h3>
+                    <p>Produksi aset desain komunikasi visual berupa poster edukatif dan informatif menggunakan kombinasi komposisi warna harmonis dan tipografi yang kuat.</p>
+                </div>
+            </div>
+
+            <!-- Karya 3: Twibbon -->
+            <div class="portfolio-card">
+                <div class="work-tag">Campaign Kit</div>
+                <div class="work-img-holder">
+                    🖼️ [ Desain Twibbon Event ]
+                </div>
+                <div class="work-info">
+                    <h3>Aset Campaign & Twibbon</h3>
+                    <p>Perancangan bingkai foto digital (Twibbon) kustom untuk keperluan promosi kegiatan kampanye, organisasi, atau perayaan acara tertentu agar terlihat estetik.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PRESTASI / LOMBA BOX -->
+        <div class="achievement-box">
+            <div class="achieve-icon">🏅</div>
+            <div class="achieve-text">
+                <h3>Rekam Prestasi Kompetisi</h3>
+                <p>Memiliki pengalaman berpartisipasi dan berkompetisi dalam ajang Perlombaan Desain Poster, mengasah kemampuan eksekusi visual di bawah tenggat waktu pengerjaan yang ketat.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Mari <span>Terhubung</span></h2>
+        <div class="contact-wrapper">
+            <p>Saya terbuka untuk kesempatan magang, kolaborasi projek kreatif desain, maupun administrasi sistem informasi. Hubungi saya di:</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>Alamat</span>
+                    <p[cite: 1]>Bogor, Jabar</p>
+                </div>
+                <div class="contact-item">
+                    <span>Email</span>
+                    <a href="mailto:divyafayza@gmail.com"[cite: 1]>divyafayza@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>WhatsApp</span>
+                    <a href="https://wa.me/6281388966505" target="_blank"[cite: 1]>081388966505</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Divya Fayza Nuravingsih. Crafted with Passion.</p>
+    </footer>
+
+</body>
+</html>
